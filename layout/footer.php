@@ -12,7 +12,7 @@
         <hr class="border-light">
 
         <p class="mb-0">
-            &copy; <?php echo date("Y"); ?> Nama Website.
+            &copy; <?php echo date("Y"); ?> MOTUNA.
             All Rights Reserved.
         </p>
     </div>
