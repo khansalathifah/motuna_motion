@@ -1,4 +1,3 @@
-
 <nav class="navbar sm:navbar-expand bg-1 fg-2">
     <div class="container-fluid">
 
