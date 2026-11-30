@@ -12,6 +12,7 @@
 <body>
    <main>
     <h1>Welcome to Motuna Motion!</h1>
+    <p>HAI</p>
     </main>
  
 </body>
