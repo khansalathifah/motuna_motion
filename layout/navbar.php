@@ -1,10 +1,5 @@
 <nav class="navbar sm:navbar-expand bg-1 fg-2">
     <div class="container-fluid">
-
-        <a class="navbar-brand" href="index.php">
-            Navbar
-        </a>
-
         <button
             class="btn-icon navbar-toggler"
             type="button"
@@ -42,14 +37,14 @@
                     </a>
 
                     <a class="nav-link" href="/motuna_motion/pages/features.php">
-                        Features
+                        Festival
                     </a>
 
                     <a class="nav-link" href="/motuna_motion/pages/pricing.php">
-                        Pricing
+                        Peserta
                     </a>
                     <a class="nav-link disabled" aria-disabled="true">
-                        Disabled
+                        Kendaraan
                     </a>
 
                 </div>
