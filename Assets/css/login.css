@@ -1,5 +1,19 @@
 
 /* =========================
+   ROOT COLOR
+========================= */
+:root {
+    --color-primary-yellow: #EFC12C;
+    --color-primary-blue: #144799;
+    --color-placeholder-blue: #476FA8;
+    --color-white: #FFFFFF;
+
+    --color-background: #F3F6FC;
+    --color-text: #18345F;
+    --color-shadow: #DCE4F0;
+}
+
+/* =========================
    GENERAL
 ========================= */
 * {
@@ -14,7 +28,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #eee8f5;
+    background: var(--color-background);
     padding: 20px;
 }
 
@@ -24,12 +38,12 @@ body {
 .auth-container {
     width: 100%;
     max-width: 480px;
-    background: #eee8f5;
+    background: var(--color-white);
     padding: 35px;
     border-radius: 30px;
     box-shadow:
-        15px 15px 30px #d3cddd,
-        -15px -15px 30px #ffffff;
+        15px 15px 30px var(--color-shadow),
+        -15px -15px 30px var(--color-white);
 }
 
 /* =========================
@@ -37,12 +51,12 @@ body {
 ========================= */
 .auth-tabs {
     display: flex;
-    background: #eee8f5;
+    background: var(--color-background);
     padding: 7px;
     border-radius: 50px;
     box-shadow:
-        inset 4px 4px 8px #d6d0df,
-        inset -4px -4px 8px #ffffff;
+        inset 4px 4px 8px var(--color-shadow),
+        inset -4px -4px 8px var(--color-white);
     margin-bottom: 35px;
 }
 
@@ -51,20 +65,20 @@ body {
     text-align: center;
     text-decoration: none;
     padding: 13px;
-    color: #777184;
+    color: var(--color-placeholder-blue);
     font-weight: 600;
     border-radius: 50px;
     transition: 0.3s;
 }
 
 .auth-tabs a.active {
-    color: white;
-    background: linear-gradient(135deg, #a45af0, #7432e5);
-    box-shadow: 0 5px 15px rgba(132, 64, 220, 0.3);
+    color: var(--color-white);
+    background: var(--color-primary-blue);
+    box-shadow: 0 5px 15px rgba(20, 71, 153, 0.25);
 }
 
 .auth-tabs a:hover:not(.active) {
-    color: #7432e5;
+    color: var(--color-primary-blue);
 }
 
 /* =========================
@@ -77,13 +91,13 @@ body {
 
 .auth-header h1 {
     font-size: 29px;
-    color: #211b32;
+    color: var(--color-primary-blue);
     margin-bottom: 10px;
 }
 
 .auth-header p {
     font-size: 15px;
-    color: #9690a1;
+    color: var(--color-placeholder-blue);
 }
 
 /* =========================
@@ -98,26 +112,28 @@ body {
 .auth-form input {
     width: 100%;
     padding: 17px 20px;
-    border: none;
+    border: 1px solid transparent;
     outline: none;
     border-radius: 17px;
-    background: #eee8f5;
+    background: var(--color-background);
     font-size: 15px;
-    color: #393247;
+    color: var(--color-primary-blue);
     box-shadow:
-        inset 5px 5px 10px #d8d1e1,
-        inset -5px -5px 10px #ffffff;
+        inset 5px 5px 10px var(--color-shadow),
+        inset -5px -5px 10px var(--color-white);
+    transition: 0.3s;
 }
 
 .auth-form input::placeholder {
-    color: #9690a1;
+    color: var(--color-placeholder-blue);
 }
 
 .auth-form input:focus {
+    border-color: var(--color-primary-blue);
     box-shadow:
-        inset 3px 3px 7px #d8d1e1,
-        inset -3px -3px 7px #ffffff,
-        0 0 0 2px #a45af0;
+        inset 3px 3px 7px var(--color-shadow),
+        inset -3px -3px 7px var(--color-white),
+        0 0 0 2px rgba(20, 71, 153, 0.12);
 }
 
 /* =========================
@@ -128,19 +144,24 @@ body {
     padding: 17px;
     border: none;
     border-radius: 17px;
-    background: linear-gradient(135deg, #a45af0, #7432e5);
-    color: white;
+    background: var(--color-primary-blue);
+    color: var(--color-white);
     font-size: 16px;
     font-weight: 700;
     cursor: pointer;
     margin-top: 8px;
-    box-shadow: 0 8px 18px rgba(132, 64, 220, 0.3);
+    box-shadow: 0 8px 18px rgba(20, 71, 153, 0.25);
     transition: 0.3s;
 }
 
 .auth-button:hover {
+    background: #103A7D;
     transform: translateY(-2px);
-    box-shadow: 0 10px 22px rgba(132, 64, 220, 0.4);
+    box-shadow: 0 10px 22px rgba(20, 71, 153, 0.35);
+}
+
+.auth-button:active {
+    transform: translateY(0);
 }
 
 /* =========================
@@ -149,7 +170,7 @@ body {
 .auth-footer {
     text-align: center;
     margin-top: 28px;
-    color: #9690a1;
+    color: var(--color-placeholder-blue);
     font-size: 14px;
 }
 

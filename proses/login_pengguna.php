@@ -1,47 +1,48 @@
 
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Peserta | Motuna Motion</title>
+<?php
+session_start();
+require_once "../koneksi.php";
 
-    <link rel="stylesheet" href="../../assets/css/login.css">
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
+    $email = $_POST['email'];
+    $password = $_POST['password'];
 
-    <div class="auth-container">
+    // Email yang diperbolehkan login sebagai admin
+    $query = "SELECT * FROM peserta_pameran
+              WHERE email IN ('ndrie@gmail.com')
+              AND email = ?";
 
-        <div class="auth-tabs">
-            <a href="login_pengguna.php" class="active">Login</a>
-            <a href="login_admin.php">Admin</a>
-        </div>
+    $stmt = mysqli_prepare($conn, $query);
 
-        <div class="auth-header">
-            <h1>Welcome Back!</h1>
-            <p>Login to your Motuna Motion account</p>
-        </div>
+    if (!$stmt) {
+        die("Query gagal: " . mysqli_error($conn));
+    }
 
-        <form action="../../proses/login_pengguna.php" method="POST" class="auth-form">
+    mysqli_stmt_bind_param($stmt, "s", $email);
+    mysqli_stmt_execute($stmt);
 
-            <input type="email" name="email" placeholder="Email" required>
+    $result = mysqli_stmt_get_result($stmt);
+    $pengguna = mysqli_fetch_assoc($result);
 
-            <input type="password" name="password" placeholder="Password" required>
+    // Validasi email dan password plain text
+    if ($pengguna && $password === $pengguna['password']) {
 
-            <button type="submit" class="auth-button">
-                Login
-            </button>
+        $_SESSION['login'] = true;
+        $_SESSION['role'] = 'pengguna';
+        $_SESSION['id_user'] = $pengguna['id_peserta'];
+        $_SESSION['email'] = $pengguna['email'];
 
-        </form>
+        header("Location: ../pages/pengguna/dashboard.php");
+        exit;
 
-        <div class="auth-footer">
-            Don't have an account?
-            <a href="daftar.php">Sign Up</a>
-        </div>
+    } else {
 
-    </div>
-
-</body>
-</html>
+        echo "<script>
+            alert('Email atau password Anda salah!');
+            window.location.href='../pages/auth/login_admin.php';
+        </script>";
+        exit;
+    }
+}
+?>

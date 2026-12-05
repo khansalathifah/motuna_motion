@@ -22,7 +22,7 @@
 
         <!-- HEADER -->
         <div class="auth-header">
-            <h1>Welcome Back!</h1>
+            <h1>Welcome Ranger!</h1>
             <p>Login to your Motuna Motion account</p>
         </div>
 

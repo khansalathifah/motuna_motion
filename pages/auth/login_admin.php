@@ -27,28 +27,19 @@
         </div>
 
         <!-- FORM LOGIN -->
+
+
         <form action="../../proses/login_admin.php" method="POST" class="auth-form">
 
-            <input
-                type="email"
-                name="email"
-                placeholder="Email"
-                required
-            >
+            <input type="email" name="email" placeholder="Email" required>
 
-            <input
-                type="password"
-                name="password"
-                placeholder="Password"
-                required
-            >
+            <input type="password" name="password" placeholder="Password" required>
 
             <button type="submit" class="auth-button">
                 Login as Admin
             </button>
 
         </form>
-
         <!-- FOOTER -->
         <div class="auth-footer">
             Motuna Motion Administrator
