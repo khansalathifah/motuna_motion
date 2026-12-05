@@ -14,31 +14,44 @@
 
     <div class="auth-container">
 
+        <!-- TAB LOGIN -->
         <div class="auth-tabs">
-            <a href="login_pengguna.php" class="active">Login</a>
-            <a href="daftar.php">Sign Up</a>
+            <a href="login_admin.php">Admin</a>
+            <a href="login_pengguna.php" class="active">Peserta</a>
         </div>
 
+        <!-- HEADER -->
         <div class="auth-header">
             <h1>Welcome Back!</h1>
             <p>Login to your Motuna Motion account</p>
         </div>
 
+        <!-- FORM LOGIN -->
         <form action="../../proses/login_pengguna.php" method="POST" class="auth-form">
 
-            <input type="email" name="email" placeholder="Email" required>
+            <input
+                type="email"
+                name="email"
+                placeholder="Email"
+                required
+            >
 
-            <input type="password" name="password" placeholder="Password" required>
+            <input
+                type="password"
+                name="password"
+                placeholder="Password"
+                required
+            >
 
             <button type="submit" class="auth-button">
-                Login
+                Login as Participant
             </button>
 
         </form>
 
+        <!-- FOOTER -->
         <div class="auth-footer">
-            Don't have an account?
-            <a href="daftar.php">Sign Up</a>
+            Motuna Motion Exhibition Participant
         </div>
 
     </div>

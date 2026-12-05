@@ -19,7 +19,7 @@ body {
 }
 
 /* =========================
-   LOGIN CONTAINER
+   CONTAINER
 ========================= */
 .auth-container {
     width: 100%;
@@ -33,7 +33,7 @@ body {
 }
 
 /* =========================
-   TAB NAVIGATION
+   TAB ADMIN & PESERTA
 ========================= */
 .auth-tabs {
     display: flex;
@@ -63,8 +63,12 @@ body {
     box-shadow: 0 5px 15px rgba(132, 64, 220, 0.3);
 }
 
+.auth-tabs a:hover:not(.active) {
+    color: #7432e5;
+}
+
 /* =========================
-   TITLE
+   HEADER
 ========================= */
 .auth-header {
     text-align: center;
@@ -147,16 +151,6 @@ body {
     margin-top: 28px;
     color: #9690a1;
     font-size: 14px;
-}
-
-.auth-footer a {
-    color: #7432e5;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.auth-footer a:hover {
-    text-decoration: underline;
 }
 
 /* =========================
