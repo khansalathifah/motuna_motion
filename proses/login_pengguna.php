@@ -16,7 +16,7 @@
 
         <div class="auth-tabs">
             <a href="login_pengguna.php" class="active">Login</a>
-            <a href="daftar.php">Sign Up</a>
+            <a href="login_admin.php">Admin</a>
         </div>
 
         <div class="auth-header">
