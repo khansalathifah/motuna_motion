@@ -2,118 +2,168 @@
 session_start();
 require_once '../../koneksi.php';
 
-// Ambil data band dari database untuk ditampilkan di tabel
-$query_band = mysqli_query($conn, "SELECT * FROM band ORDER BY id_band ASC");
+// Ambil data band dari database
+$query_band = mysqli_query($conn, "SELECT * FROM band ORDER BY jam_tampil ASC");
+
+// Ambil data panitia untuk pilihan PJ
+$query_panitia = mysqli_query($conn, "
+    SELECT id_panitia, nama_panitia
+    FROM panitia
+    ORDER BY id_panitia ASC
+");
+
 ?>
 <!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kelola Band - Motuna Motion</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../Assets/css/admin.css">
-</head>
+  <html lang="id">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Kelola Band - Motuna Motion</title>
+      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+      <link rel="stylesheet" href="../../Assets/css/admin.css">
+  </head>
 <body>
 
-  <?php 
-  // Opsional: aktifkan baris di bawah jika Anda menyimpan navbar admin di folder layout/
-  // include '../../layout/navbar_admin.php'; 
-  ?>
+<div class="admin-wrapper">
+  <!-- SIDEBAR (Menyerupai Dashboard) -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <h2>MOTUNA <span>MOTION</span></h2>
+      <p>Admin Panel</p>
+    </div>
 
-  <main class="container">
-    <h1 class="page-title">KELOLA BAND</h1>
+    <nav class="sidebar-menu">
+      <a href="dashboard.php">
+        <i class="fas fa-chart-pie"></i> Dashboard
+      </a>
+      <a href="tambah_band.php" class="active">
+        <i class="fas fa-music"></i> Tambah Band
+      </a>
+      <a href="tambah_peserta.php">
+        <i class="fas fa-user-plus"></i> Tambah Peserta
+      </a>
+      <a href="tambah_panitia.php">
+        <i class="fas fa-users-cog"></i> Tambah Panitia
+      </a>
+    </nav>
 
-    <!-- Card Form Tambah Band -->
-    <section class="panel-box form-section">
-      <h2 class="section-title">TAMBAH BAND</h2>
+    <div class="sidebar-bottom">
+      <a href="../../proses/logout.php" onclick="return confirm('Apakah Anda yakin ingin keluar?')">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </a>
+    </div>
+  </aside>
 
-      <form action="../../proses/band.php" method="POST" class="band-form">
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="nama_band">NAMA BAND</label>
-            <input 
-              type="text" 
-              id="nama_band" 
-              name="nama_band" 
-              placeholder="Efek Rumah Kaca" 
-              required
-            >
-          </div>
-
-          <div class="form-group">
-            <label for="genre">GENRE MUSIK</label>
-            <input 
-              type="text" 
-              id="genre" 
-              name="genre" 
-              placeholder="Indie Rock / Indie Pop" 
-              required
-            >
-          </div>
-
-          <div class="form-group">
-            <label for="no_manager">NO. MANAGER</label>
-            <input 
-              type="tel" 
-              id="no_manager" 
-              name="no_manager" 
-              placeholder="0882-xxxx-xxxx" 
-              required
-            >
-          </div>
-
-          <div class="form-group">
-            <label for="jam_tampil">JAM TAMPIL</label>
-            <input 
-              type="time" 
-              id="jam_tampil" 
-              name="jam_tampil" 
-              required
-            >
-          </div>
-        </div>
-
-        <div class="form-actions">
-          <button type="submit" name="simpan" class="btn-submit">SIMPAN</button>
-        </div>
-      </form>
-    </section>
-
-    <!-- Card Tabel Daftar Band -->
-    <section class="panel-box table-section">
-      <div class="table-responsive">
-        <table class="band-table">
-          <thead>
-            <tr>
-              <th>NAMA BAND</th>
-              <th>GENRE MUSIK</th>
-              <th>NO. MANAGER</th>
-              <th>JAM TAMPIL</th>
-            </tr>
-          </thead>
-          <tbody>
-            <?php if ($query_band && mysqli_num_rows($query_band) > 0) : ?>
-              <?php while ($row = mysqli_fetch_assoc($query_band)) : ?>
-                <tr>
-                  <td><?= htmlspecialchars($row['nama_band']); ?></td>
-                  <td><?= htmlspecialchars($row['genre']); ?></td>
-                  <td><?= htmlspecialchars($row['no_manager']); ?></td>
-                  <td><?= date('H:i', strtotime($row['jam_tampil'])) . ' WIB'; ?></td>
-                </tr>
-              <?php endwhile; ?>
-            <?php else : ?>
-              <tr>
-                <td colspan="4" class="empty-row">Belum ada data band yang ditambahkan.</td>
-              </tr>
-            <?php endif; ?>
-          </tbody>
-        </table>
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <header class="topbar">
+      <div>
+        <h2>Kelola Band</h2>
+        <p>Tambahkan dan atur jadwal penampilan band Motuna Motion.</p>
       </div>
-    </section>
+
+      <div class="admin-profile">
+        <i class="fas fa-user-circle"></i>
+        <div>
+          <strong><?= htmlspecialchars($_SESSION['nama_panitia'] ?? 'Administrator'); ?></strong>
+          <small><?= htmlspecialchars($_SESSION['email'] ?? 'admin@motunamotion.com'); ?></small>
+        </div>
+      </div>
+    </header>
+
+    <div class="dashboard-content">
+      <section class="panel-box form-section" style="margin-bottom: 0;">
+        <h3 class="section-title">TAMBAH BAND</h3>
+
+        <form action="../../proses/band.php" method="POST">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nama_band">NAMA BAND</label>
+              <input type="text" id="nama_band" name="nama_band" placeholder="Efek Rumah Kaca" required>
+            </div>
+
+            <div class="form-group">
+              <label for="genre">GENRE MUSIK</label>
+              <input type="text" id="genre" name="genre" placeholder="Indie Rock / Indie Pop" required>
+            </div>
+
+            <div class="form-group">
+              <label for="no_manager">NO. MANAGER</label>
+              <input type="tel" id="no_manager" name="no_manager" placeholder="0882-xxxx-xxxx" required>
+            </div>
+
+            <div class="form-group">
+              <label for="jam_tampil">JAM TAMPIL</label>
+              <input type="time" id="jam_tampil" name="jam_tampil" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="id_panitia">PJ PANITIA</label>
+            <select id="id_panitia" name="id_panitia" required>
+                <option value="">-- Pilih PJ Panitia --</option>
+
+                <?php while ($panitia = mysqli_fetch_assoc($query_panitia)) : ?>
+                    <option value="<?= htmlspecialchars($panitia['id_panitia']); ?>">
+                        <?= htmlspecialchars($panitia['nama_panitia']); ?>
+                    </option>
+                <?php endwhile; ?>
+            </select>
+        </div>
+
+          <div class="form-actions">
+            <button type="submit" name="simpan" class="btn-submit">SIMPAN</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel-box form-section band-list-section">
+
+          <div class="section-header">
+              <div>
+                  <h3 class="section-title">DAFTAR BAND</h3>
+                  <p>Rekapan band pengisi acara yang telah terdaftar.</p>
+              </div>
+          </div>
+
+          <div class="table-responsive">
+              <table>
+                  <thead>
+                      <tr>
+                          <th>id_band</th>
+                          <th>nama_band</th>
+                          <th>genre</th>
+                          <th>no_manager</th>
+                          <th>jam_tampil</th>
+                      </tr>
+                  </thead>
+
+                  <tbody>
+                      <?php if ($query_band && mysqli_num_rows($query_band) > 0) : ?>
+                          <?php while ($row = mysqli_fetch_assoc($query_band)) : ?>
+                              <tr>
+                                  <td><?= htmlspecialchars($row['id_band']); ?></td>
+                                  <td><strong><?= htmlspecialchars($row['nama_band']); ?></strong></td>
+                                  <td><?= htmlspecialchars($row['genre']); ?></td>
+                                  <td><?= htmlspecialchars($row['no_manager']); ?></td>
+                                  <td><?= date('H:i', strtotime($row['jam_tampil'])) . ' WIB'; ?></td>
+                              </tr>
+                          <?php endwhile; ?>
+                      <?php else : ?>
+                          <tr>
+                              <td colspan="5" style="text-align: center; padding: 24px;">
+                                  Belum ada data band yang ditambahkan.
+                              </td>
+                          </tr>
+                      <?php endif; ?>
+                  </tbody>
+              </table>
+          </div>
+      </section>
+</div>
   </main>
+</div>
 
 </body>
 </html>

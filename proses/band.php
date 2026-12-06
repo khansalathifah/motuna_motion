@@ -8,18 +8,17 @@ if (isset($_POST['simpan'])) {
     $no_manager = trim($_POST['no_manager']);
     $jam_tampil = trim($_POST['jam_tampil']);
 
-    // 1. Generate ID Band otomatis (format 5 karakter: BND01, BND02, dst.)
-    $q_id    = mysqli_query($conn, "SELECT MAX(id_band) AS max_id FROM band");
-    $data_id = mysqli_fetch_assoc($q_id);
-    $max_id  = $data_id['max_id'];
 
-    if ($max_id) {
-        $urutan = (int) substr($max_id, 3, 2);
-        $urutan++;
-    } else {
-        $urutan = 1;
-    }
-    $id_band = "BND" . sprintf("%02d", $urutan);
+    // 1. Generate ID Band otomatis (BND01, BND02, dst.)
+    $q_id = mysqli_query($conn, "
+        SELECT MAX(CAST(SUBSTRING(id_band, 4) AS UNSIGNED)) AS max_id
+        FROM band
+    ");
+
+    $data_id = mysqli_fetch_assoc($q_id);
+    $urutan = (int) $data_id['max_id'] + 1;
+
+    $id_band = "BND" . str_pad($urutan, 2, "0", STR_PAD_LEFT);
 
     // 2. Ambil id_festival otomatis dari tabel festival (MTN01)
     $q_fest      = mysqli_query($conn, "SELECT id_festival FROM festival LIMIT 1");

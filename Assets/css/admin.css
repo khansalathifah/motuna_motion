@@ -441,6 +441,80 @@ td {
     color: var(--color-primary-blue);
 }
 
+
+.panel-box {
+    background-color: var(--color-primary-yellow);
+    border: 3px solid var(--color-primary-blue);
+    border-radius: 15px; /* Tambahan agar selaras dengan .data-card */
+    margin-bottom: 24px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-dark);
+    background-color: var(--color-white);
+    border: 2px solid var(--color-primary-blue);
+    border-radius: 8px; /* Tambahan sudut membulat halus */
+    outline: none;
+    transition: box-shadow 0.15s ease;
+}
+
+.btn-submit {
+    background-color: var(--color-primary-blue);
+    color: var(--color-white);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 11px 28px;
+    border: 2px solid var(--color-primary-blue);
+    border-radius: 8px; /* Tambahan sudut membulat halus */
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+
+/* BORDER TABEL DAFTAR BAND */
+.band-list-section table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 2px solid #144799;
+}
+
+/* Border header dan seluruh isi tabel */
+.band-list-section table th,
+.band-list-section table td {
+    border: 1.5px solid #144799;
+    padding: 18px;
+}
+
+/* Header tabel */
+.band-list-section table th {
+    background-color: #E5EAF3;
+    color: #144799;
+    font-weight: 700;
+}
+
+/* Warna record dibuat lebih tebal */
+.band-list-section table tbody tr {
+    background-color: #E9A94F;
+}
+
+/* Tulisan isi tabel */
+.band-list-section table td {
+    color: #144799;
+    font-weight: 600;
+}
+
+/* Nama band lebih tebal */
+.band-list-section table td strong {
+    font-weight: 700;
+}
+
+
 /* =========================
    RESPONSIVE
 ========================= */
