@@ -105,9 +105,9 @@ function tampilkanHeader($conn, $table) {
                 Tambah Band
             </a>
 
-            <a href="tambah_peserta.php">
+            <a href="data_peserta.php">
                 <i class="fas fa-user-plus"></i>
-                Tambah Peserta
+                Data Peserta
             </a>
 
             <a href="tambah_panitia.php">

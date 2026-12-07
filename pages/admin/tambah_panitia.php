@@ -42,8 +42,9 @@ $query_panitia = mysqli_query($conn, "
                 <i class="fas fa-music"></i> Tambah Band
             </a>
 
-            <a href="tambah_peserta.php">
-                <i class="fas fa-user-plus"></i> Tambah Peserta
+            <a href="data_peserta.php">
+                <i class="fas fa-user-plus"></i>
+                Data Peserta
             </a>
 
             <a href="tambah_panitia.php" class="active">
@@ -174,7 +175,6 @@ $query_panitia = mysqli_query($conn, "
 
                         <tbody>
                             <?php if ($query_panitia && mysqli_num_rows($query_panitia) > 0) : ?>
-
                                 <?php while ($row = mysqli_fetch_assoc($query_panitia)) : ?>
                                     <tr>
                                         <td>

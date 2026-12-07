@@ -40,8 +40,9 @@ $query_panitia = mysqli_query($conn, "
       <a href="tambah_band.php" class="active">
         <i class="fas fa-music"></i> Tambah Band
       </a>
-      <a href="tambah_peserta.php">
-        <i class="fas fa-user-plus"></i> Tambah Peserta
+      <a href="data_peserta.php">
+        <i class="fas fa-user-plus"></i>
+                Data Peserta
       </a>
       <a href="tambah_panitia.php">
         <i class="fas fa-users-cog"></i> Tambah Panitia
