@@ -2,22 +2,27 @@
 session_start();
 require_once '../koneksi.php';
 
+// Pemetaan input teks bebas ke foreign key id_kategori (KAT001, KAT002, KAT003)
+function getKategoriId($jenis) {
+    $teks = strtolower(trim($jenis));
+    if (strpos($teks, 'dua') !== false || strpos($teks, 'motor') !== false || strpos($teks, 'vespa') !== false) {
+        return 'KAT001'; // Roda Dua
+    } elseif (strpos($teks, 'empat') !== false || strpos($teks, 'mobil') !== false || strpos($teks, 'vw') !== false || strpos($teks, 'kodok') !== false) {
+        return 'KAT002'; // Roda Empat
+    }
+    return 'KAT003'; // Lainnya
+}
+
+// 1. TAMBAH KENDARAAN BARU
 if (isset($_POST['simpan_kendaraan'])) {
     $id_peserta      = mysqli_real_escape_string($conn, $_POST['id_peserta']);
-    $nama_kendaraan  = mysqli_real_escape_string($conn, $_POST['nama_kendaraan']);
-    $merek           = mysqli_real_escape_string($conn, $_POST['merek']);
+    $nama_kendaraan  = mysqli_real_escape_string($conn, substr(trim($_POST['nama_kendaraan']), 0, 40));
+    $merek           = mysqli_real_escape_string($conn, substr(trim($_POST['merek']), 0, 30));
     $tahun_produksi  = (int) $_POST['tahun_produksi'];
-    $jenis_kendaraan = mysqli_real_escape_string($conn, $_POST['jenis_kendaraan']);
+    $jenis_kendaraan = mysqli_real_escape_string($conn, substr(trim($_POST['jenis_kendaraan']), 0, 25));
+    $id_kategori     = getKategoriId($jenis_kendaraan);
 
-    // Pemetaan id_kategori sesuai tabel kategori_kendaraan
-    $id_kategori = 'KAT003';
-    if ($jenis_kendaraan === 'Roda Dua') {
-        $id_kategori = 'KAT001';
-    } elseif ($jenis_kendaraan === 'Roda Empat') {
-        $id_kategori = 'KAT002';
-    }
-
-    // Generate kode_kendaraan otomatis (KND001, KND002, ...)
+    // Generate kode_kendaraan otomatis (melanjutkan dari KND002 -> KND003, dst.)
     $q_max = mysqli_query($conn, "SELECT MAX(CAST(SUBSTRING(kode_kendaraan, 4) AS UNSIGNED)) AS max_kode FROM kendaraan");
     $row_max = mysqli_fetch_assoc($q_max);
     $urutan = ($row_max['max_kode'] ?? 0) + 1;
@@ -34,6 +39,59 @@ if (isset($_POST['simpan_kendaraan'])) {
         $_SESSION['pesan'] = "Gagal menyimpan kendaraan: " . mysqli_error($conn);
     }
 
-    header("Location: ../pages/pengguna/dashboard.php");
+    header("Location: ../pages/pengguna/dashboard.php#section-kendaraan");
     exit;
 }
+
+// 2. UPDATE DATA KENDARAAN
+if (isset($_POST['update_kendaraan'])) {
+    $kode_kendaraan  = mysqli_real_escape_string($conn, $_POST['kode_kendaraan']);
+    $id_peserta      = mysqli_real_escape_string($conn, $_POST['id_peserta']);
+    $nama_kendaraan  = mysqli_real_escape_string($conn, substr(trim($_POST['nama_kendaraan']), 0, 40));
+    $merek           = mysqli_real_escape_string($conn, substr(trim($_POST['merek']), 0, 30));
+    $tahun_produksi  = (int) $_POST['tahun_produksi'];
+    $jenis_kendaraan = mysqli_real_escape_string($conn, substr(trim($_POST['jenis_kendaraan']), 0, 25));
+    $id_kategori     = getKategoriId($jenis_kendaraan);
+
+    $update = mysqli_query($conn, "
+        UPDATE kendaraan 
+        SET nama_kendaraan = '$nama_kendaraan',
+            merek = '$merek',
+            tahun_produksi = $tahun_produksi,
+            jenis_kendaraan = '$jenis_kendaraan',
+            id_kategori = '$id_kategori'
+        WHERE kode_kendaraan = '$kode_kendaraan' AND id_peserta = '$id_peserta'
+    ");
+
+    if ($update) {
+        $_SESSION['pesan'] = "Data kendaraan ($kode_kendaraan) berhasil diperbarui!";
+    } else {
+        $_SESSION['pesan'] = "Gagal memperbarui kendaraan: " . mysqli_error($conn);
+    }
+
+    header("Location: ../pages/pengguna/dashboard.php#section-kendaraan");
+    exit;
+}
+
+// 3. HAPUS DATA KENDARAAN
+if (isset($_GET['hapus']) && isset($_SESSION['id_user'])) {
+    $kode_kendaraan = mysqli_real_escape_string($conn, $_GET['hapus']);
+    $id_peserta     = mysqli_real_escape_string($conn, $_SESSION['id_user']);
+
+    $delete = mysqli_query($conn, "
+        DELETE FROM kendaraan 
+        WHERE kode_kendaraan = '$kode_kendaraan' AND id_peserta = '$id_peserta'
+    ");
+
+    if ($delete) {
+        $_SESSION['pesan'] = "Kendaraan ($kode_kendaraan) berhasil dihapus.";
+    } else {
+        $_SESSION['pesan'] = "Gagal menghapus kendaraan: " . mysqli_error($conn);
+    }
+
+    header("Location: ../pages/pengguna/dashboard.php#section-kendaraan");
+    exit;
+}
+
+header("Location: ../pages/pengguna/dashboard.php");
+exit;
