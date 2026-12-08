@@ -2,9 +2,9 @@
 session_start();
 require_once '../../koneksi.php';
 
-if (!isset($_SESSION['id_peserta'])) {
+if (!isset($_SESSION['login_peserta']) || $_SESSION['login_peserta'] !== true) {
     header("Location: ../auth/login_pengguna.php");
-    exit;
+    exit();
 }
 
 $id_peserta = $_SESSION['id_peserta'];

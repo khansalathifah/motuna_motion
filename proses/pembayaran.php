@@ -14,7 +14,6 @@ if (isset($_POST['konfirmasi_bayar'])) {
 
     // Verifikasi nominal pembayaran
     if ($total_pembayaran === $harga_seharusnya && $harga_seharusnya > 0) {
-        // Nominal sesuai -> status_bayar otomatis 'Selesai'
         $q_update = mysqli_query($conn, "
             UPDATE transaksi SET 
                 tgl_trx = CURDATE(),
@@ -26,11 +25,10 @@ if (isset($_POST['konfirmasi_bayar'])) {
 
         if ($q_update) {
             $_SESSION['pesan'] = "Pembayaran terverifikasi! Nominal sesuai, status pembayaran Selesai dan E-Tiket Anda sudah terbit.";
-            header("Location: ../pengguna/dashboard.php");
+            header("Location: ../pages/pengguna/dashboard.php");
             exit;
         }
     } else {
-        // Nominal tidak sesuai -> simpan sebagai 'Pending' atau tolak verifikasi otomatis
         mysqli_query($conn, "
             UPDATE transaksi SET 
                 tgl_trx = CURDATE(),
@@ -41,7 +39,7 @@ if (isset($_POST['konfirmasi_bayar'])) {
         ");
 
         $_SESSION['pesan'] = "Nominal pembayaran (Rp " . number_format($total_pembayaran, 0, ',', '.') . ") tidak sesuai dengan tagihan tiket (Rp " . number_format($harga_seharusnya, 0, ',', '.') . "). Status saat ini: Pending.";
-        header("Location: ../pengguna/pembayaran.php");
+        header("Location: ../pages/pengguna/pembayaran.php");
         exit;
     }
 }

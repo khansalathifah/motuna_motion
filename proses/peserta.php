@@ -19,7 +19,7 @@ if (isset($_POST['simpan_peserta'])) {
         WHERE id_peserta = '$id_peserta'
     ");
 
-    // Update jenis tiket (trigger trg_harga_tiket_update otomatis ubah harga_tiket jadi 80000 / 150000)
+    // Update jenis tiket
     $q_tiket = mysqli_query($conn, "
         UPDATE tiket SET 
             jenis_tiket = '$jenis_tiket'
@@ -28,11 +28,11 @@ if (isset($_POST['simpan_peserta'])) {
 
     if ($q_peserta && $q_tiket) {
         $_SESSION['pesan'] = "Data pendaftaran tersimpan. Silakan selesaikan pembayaran pendaftaran.";
-        header("Location: ../pengguna/pembayaran.php");
+        header("Location: ../pages/pengguna/pembayaran.php");
         exit;
     } else {
         $_SESSION['pesan'] = "Gagal menyimpan data pendaftaran: " . mysqli_error($conn);
-        header("Location: ../pengguna/dashboard.php");
+        header("Location: ../pages/pengguna/dashboard.php");
         exit;
     }
 }
