@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once '../../koneksi.php';
+require_once __DIR__ . '/../../koneksi.php';
 
 if (!isset($_SESSION['login_peserta']) || $_SESSION['login_peserta'] !== true) {
     header("Location: ../auth/login_pengguna.php");

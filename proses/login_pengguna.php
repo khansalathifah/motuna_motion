@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once '../koneksi.php'; // Sesuaikan path ke file koneksi.php Anda
+require_once __DIR__ . '/../koneksi.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email    = trim($_POST['email']);
