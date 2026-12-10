@@ -1,6 +1,40 @@
 <?php
 session_start();
-require_once '../../koneksi.php';
+require_once __DIR__ . '/../../koneksi.php';
+
+// Proses update data band
+if (isset($_POST['update'])) {
+    $id_band = mysqli_real_escape_string($conn, $_POST['id_band']);
+    $nama_band = mysqli_real_escape_string($conn, $_POST['nama_band']);
+    $genre = mysqli_real_escape_string($conn, $_POST['genre']);
+    $no_manager = mysqli_real_escape_string($conn, $_POST['no_manager']);
+    $jam_tampil = mysqli_real_escape_string($conn, $_POST['jam_tampil']);
+    $id_panitia = mysqli_real_escape_string($conn, $_POST['id_panitia']);
+
+    $update = mysqli_query($conn, "
+        UPDATE band SET
+            nama_band = '$nama_band',
+            genre = '$genre',
+            no_manager = '$no_manager',
+            jam_tampil = '$jam_tampil',
+            id_panitia = '$id_panitia'
+        WHERE id_band = '$id_band'
+    ");
+
+    if ($update) {
+        echo "<script>
+            alert('Data band berhasil diperbarui!');
+            window.location.href = 'tambah_band.php';
+        </script>";
+        exit;
+    } else {
+        echo "<script>
+            alert('Gagal memperbarui data band!');
+            window.location.href = 'tambah_band.php';
+        </script>";
+        exit;
+    }
+}
 
 // Ambil data band dari database
 $query_band = mysqli_query($conn, "SELECT * FROM band ORDER BY jam_tampil ASC");
@@ -130,16 +164,16 @@ $query_panitia = mysqli_query($conn, "
 
           <div class="table-responsive">
               <table>
-                  <thead>
-                      <tr>
-                          <th>id_band</th>
-                          <th>nama_band</th>
-                          <th>genre</th>
-                          <th>no_manager</th>
-                          <th>jam_tampil</th>
-                      </tr>
-                  </thead>
-
+                <thead>
+                    <tr>
+                        <th>id_band</th>
+                        <th>nama_band</th>
+                        <th>genre</th>
+                        <th>no_manager</th>
+                        <th>jam_tampil</th>
+                        <th>AKSI</th>
+                    </tr>
+                </thead>
                   <tbody>
                       <?php if ($query_band && mysqli_num_rows($query_band) > 0) : ?>
                           <?php while ($row = mysqli_fetch_assoc($query_band)) : ?>
@@ -149,11 +183,16 @@ $query_panitia = mysqli_query($conn, "
                                   <td><?= htmlspecialchars($row['genre']); ?></td>
                                   <td><?= htmlspecialchars($row['no_manager']); ?></td>
                                   <td><?= date('H:i', strtotime($row['jam_tampil'])) . ' WIB'; ?></td>
-                              </tr>
-                          <?php endwhile; ?>
+                                  <td>
+                                      <a href="edit_band.php?id=<?= urlencode($row['id_band']); ?>" 
+                                        class="btn-edit">
+                                          <i class="fas fa-edit"></i> Edit
+                                      </a>
+                                  </td>
+                              </tr>                          <?php endwhile; ?>
                       <?php else : ?>
                           <tr>
-                              <td colspan="5" style="text-align: center; padding: 24px;">
+                              <td colspan="6" style="text-align: center; padding: 24px;">
                                   Belum ada data band yang ditambahkan.
                               </td>
                           </tr>

@@ -515,6 +515,24 @@ td {
 }
 
 
+.btn-edit {
+    display: inline-block;
+    padding: 8px 14px;
+    background-color: #144799;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-edit:hover {
+    background-color: #0d3470;
+}
+
 /* =========================
    RESPONSIVE
 ========================= */
