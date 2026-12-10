@@ -37,7 +37,15 @@ if (isset($_POST['update'])) {
 }
 
 // Ambil data band dari database
-$query_band = mysqli_query($conn, "SELECT * FROM band ORDER BY jam_tampil ASC");
+$query_band = mysqli_query($conn, "
+    SELECT 
+        band.*,
+        panitia.nama_panitia
+    FROM band
+    LEFT JOIN panitia 
+        ON band.id_panitia = panitia.id_panitia
+    ORDER BY band.jam_tampil ASC
+");
 
 // Ambil data panitia untuk pilihan PJ
 $query_panitia = mysqli_query($conn, "
@@ -162,45 +170,68 @@ $query_panitia = mysqli_query($conn, "
               </div>
           </div>
 
-          <div class="table-responsive">
-              <table>
-                <thead>
+<div class="table-responsive">
+    <table>
+        <thead>
+            <tr>
+                <th>ID Band</th>
+                <th>Nama Band</th>
+                <th>Genre</th>
+                <th>No Tlp Manager</th>
+                <th>Jam Tampil</th>
+                <th>Penanggung Jawab</th>
+                <th>AKSI</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <?php if ($query_band && mysqli_num_rows($query_band) > 0) : ?>
+
+                <?php while ($row = mysqli_fetch_assoc($query_band)) : ?>
                     <tr>
-                        <th>id_band</th>
-                        <th>nama_band</th>
-                        <th>genre</th>
-                        <th>no_manager</th>
-                        <th>jam_tampil</th>
-                        <th>AKSI</th>
+                        <td><?= htmlspecialchars($row['id_band']); ?></td>
+
+                        <td>
+                            <strong>
+                                <?= htmlspecialchars($row['nama_band']); ?>
+                            </strong>
+                        </td>
+
+                        <td><?= htmlspecialchars($row['genre']); ?></td>
+
+                        <td><?= htmlspecialchars($row['no_manager']); ?></td>
+
+                        <td>
+                            <?= date('H:i', strtotime($row['jam_tampil'])) . ' WIB'; ?>
+                        </td>
+
+                        <td>
+                            <?= htmlspecialchars($row['nama_panitia'] ?? '-'); ?>
+                        </td>
+
+                        <td>
+                            <a href="edit_band.php?id=<?= urlencode($row['id_band']); ?>"
+                               class="btn-edit">
+                                <i class="fas fa-edit"></i> Edit
+                            </a>
+                        </td>
                     </tr>
-                </thead>
-                  <tbody>
-                      <?php if ($query_band && mysqli_num_rows($query_band) > 0) : ?>
-                          <?php while ($row = mysqli_fetch_assoc($query_band)) : ?>
-                              <tr>
-                                  <td><?= htmlspecialchars($row['id_band']); ?></td>
-                                  <td><strong><?= htmlspecialchars($row['nama_band']); ?></strong></td>
-                                  <td><?= htmlspecialchars($row['genre']); ?></td>
-                                  <td><?= htmlspecialchars($row['no_manager']); ?></td>
-                                  <td><?= date('H:i', strtotime($row['jam_tampil'])) . ' WIB'; ?></td>
-                                  <td>
-                                      <a href="edit_band.php?id=<?= urlencode($row['id_band']); ?>" 
-                                        class="btn-edit">
-                                          <i class="fas fa-edit"></i> Edit
-                                      </a>
-                                  </td>
-                              </tr>                          <?php endwhile; ?>
-                      <?php else : ?>
-                          <tr>
-                              <td colspan="6" style="text-align: center; padding: 24px;">
-                                  Belum ada data band yang ditambahkan.
-                              </td>
-                          </tr>
-                      <?php endif; ?>
-                  </tbody>
-              </table>
-          </div>
-      </section>
+
+                <?php endwhile; ?>
+
+            <?php else : ?>
+
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 24px;">
+                        Belum ada data band yang ditambahkan.
+                    </td>
+                </tr>
+
+            <?php endif; ?>
+        </tbody>
+    </table>
+</div>
+ </section>
 </div>
   </main>
 </div>
