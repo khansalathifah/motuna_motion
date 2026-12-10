@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 05, 2026 at 04:11 PM
+-- Generation Time: Dec 10, 2026 at 04:24 PM
 -- Server version: 8.0.30
 -- PHP Version: 8.1.10
 
@@ -29,8 +29,8 @@ SET time_zone = "+00:00";
 
 CREATE TABLE `band` (
   `id_band` varchar(5) NOT NULL,
-  `nama_band` varchar(20) NOT NULL,
-  `genre` varchar(10) NOT NULL,
+  `nama_band` varchar(50) NOT NULL,
+  `genre` varchar(50) NOT NULL,
   `no_manager` varchar(15) NOT NULL,
   `jam_tampil` time NOT NULL,
   `id_festival` varchar(5) NOT NULL,
@@ -42,7 +42,9 @@ CREATE TABLE `band` (
 --
 
 INSERT INTO `band` (`id_band`, `nama_band`, `genre`, `no_manager`, `jam_tampil`, `id_festival`, `id_panitia`) VALUES
-('PNTR', 'The Panturas', 'Surf Rock', '0888888888', '14:00:00', 'MTN01', 'P01');
+('BND01', 'The Changcuters', 'Garage Rock', '0898989898', '21:00:00', 'MTN01', 'P01'),
+('BND02', 'FUR', 'Indie Rock', '022124536', '16:30:00', 'MTN01', 'P03'),
+('PNTR', 'The Panturas', 'Surf Rock', '0881234578', '14:00:00', 'MTN01', 'P01');
 
 -- --------------------------------------------------------
 
@@ -72,9 +74,17 @@ INSERT INTO `festival` (`id_festival`, `nama_festival`, `tgl_festival`, `lokasi_
 
 CREATE TABLE `kategori_kendaraan` (
   `id_kategori` varchar(8) NOT NULL,
-  `nama_kategori` varchar(30) NOT NULL,
-  `kode_kendaraan` varchar(8) NOT NULL
+  `nama_kategori` enum('Roda Dua','Roda Empat','Lainnya','') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `kategori_kendaraan`
+--
+
+INSERT INTO `kategori_kendaraan` (`id_kategori`, `nama_kategori`) VALUES
+('KAT001', 'Roda Dua'),
+('KAT002', 'Roda Empat'),
+('KAT003', 'Lainnya');
 
 -- --------------------------------------------------------
 
@@ -86,10 +96,19 @@ CREATE TABLE `kendaraan` (
   `kode_kendaraan` varchar(8) NOT NULL,
   `nama_kendaraan` varchar(40) NOT NULL,
   `merek` varchar(30) NOT NULL,
-  `jenis_kendaraan` enum('Roda Dua','Roda Empat','Lainnya') NOT NULL,
+  `jenis_kendaraan` varchar(25) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `tahun_produksi` int NOT NULL,
-  `id_peserta` varchar(8) NOT NULL
+  `id_peserta` varchar(8) NOT NULL,
+  `id_kategori` varchar(8) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `kendaraan`
+--
+
+INSERT INTO `kendaraan` (`kode_kendaraan`, `nama_kendaraan`, `merek`, `jenis_kendaraan`, `tahun_produksi`, `id_peserta`, `id_kategori`) VALUES
+('KND001', 'Beetle', 'Volkswagen', 'VW Kodok', 1970, 'PP001', 'KAT002'),
+('KND002', 'Ford Mustang', 'Ford', 'Sport Car', 1965, 'PP001', 'KAT003');
 
 -- --------------------------------------------------------
 
@@ -122,8 +141,8 @@ CREATE TABLE `panitia` (
   `id_panitia` varchar(5) NOT NULL,
   `nama_panitia` varchar(35) NOT NULL,
   `email` varchar(35) NOT NULL,
-  `jabatan` enum('Ketua Umum','Anggota') NOT NULL,
-  `divisi` enum('Acara','Humas','Logistik','PDDD') NOT NULL,
+  `jabatan` enum('Ketua Pelaksana','Ketua Divisi','Anggota') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `divisi` enum('Acara','Humas','Logistik','PDDD','-') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `password` varchar(8) NOT NULL,
   `id_festival` varchar(5) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
@@ -134,7 +153,19 @@ CREATE TABLE `panitia` (
 
 INSERT INTO `panitia` (`id_panitia`, `nama_panitia`, `email`, `jabatan`, `divisi`, `password`, `id_festival`) VALUES
 ('P01', 'Ridwan Nur Z', 'ridwanawan@gmail.com', 'Anggota', 'Humas', 'awan123', 'MTN01'),
-('P02', 'Khansa L.A', 'khansa@gmail.com', 'Anggota', 'Logistik', 'kkk789', 'MTN01');
+('P02', 'Khansa Lathifah A', 'khansa@gmail.com', 'Anggota', 'Logistik', 'kkk789', 'MTN01'),
+('P03', 'Abyan Zaki N', 'abyn@gmail.com', 'Ketua Divisi', 'PDDD', 'aby321', 'MTN01');
+
+--
+-- Triggers `panitia`
+--
+DELIMITER $$
+CREATE TRIGGER `trg_tambah_panitpeserta` AFTER INSERT ON `panitia` FOR EACH ROW BEGIN
+    INSERT INTO panitpeserta (id_panitia, id_peserta)
+    VALUES (NEW.id_panitia, NULL);
+END
+$$
+DELIMITER ;
 
 -- --------------------------------------------------------
 
@@ -143,9 +174,19 @@ INSERT INTO `panitia` (`id_panitia`, `nama_panitia`, `email`, `jabatan`, `divisi
 --
 
 CREATE TABLE `panitpeserta` (
+  `id_relasi` int NOT NULL,
   `id_panitia` varchar(5) NOT NULL,
-  `id_peserta` varchar(8) NOT NULL
+  `id_peserta` varchar(8) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `panitpeserta`
+--
+
+INSERT INTO `panitpeserta` (`id_relasi`, `id_panitia`, `id_peserta`) VALUES
+(1, 'P01', 'PP001'),
+(2, 'P02', NULL),
+(3, 'P03', NULL);
 
 -- --------------------------------------------------------
 
@@ -159,6 +200,48 @@ CREATE TABLE `pendaftaran` (
   `status_pendaftaran` enum('Gagal','Sukses') NOT NULL,
   `id_peserta` varchar(8) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `pendaftaran`
+--
+
+INSERT INTO `pendaftaran` (`kode_pendaftaran`, `tgl_pendaftaran`, `status_pendaftaran`, `id_peserta`) VALUES
+('DFT00001', '2026-12-07', 'Sukses', 'PP001'),
+('DFT00002', '2026-12-08', 'Sukses', 'PP002'),
+('DFT00003', '2026-12-08', 'Sukses', 'PP003');
+
+--
+-- Triggers `pendaftaran`
+--
+DELIMITER $$
+CREATE TRIGGER `trg_pendaftaran_transaksi` AFTER INSERT ON `pendaftaran` FOR EACH ROW BEGIN
+    DECLARE nomor_baru INT;
+
+    SELECT COALESCE(
+        MAX(CAST(SUBSTRING(id_transaksi, 4) AS UNSIGNED)), 0
+    ) + 1
+    INTO nomor_baru
+    FROM transaksi;
+
+    INSERT INTO transaksi (
+        id_transaksi,
+        tgl_trx,
+        status_bayar,
+        total_pembayaran,
+        kode_pendaftaran,
+        kode_metode
+    )
+    VALUES (
+        CONCAT('TRX', LPAD(nomor_baru, 7, '0')),
+        CURDATE(),
+        'Belum Dibayar',
+        0,
+        NEW.kode_pendaftaran,
+        NULL
+    );
+END
+$$
+DELIMITER ;
 
 -- --------------------------------------------------------
 
@@ -181,7 +264,38 @@ CREATE TABLE `peserta_pameran` (
 --
 
 INSERT INTO `peserta_pameran` (`id_peserta`, `nama_pj`, `nama_komunitas`, `no_tlp_peserta`, `email`, `password`, `id_festival`) VALUES
-('PP001', 'Andrieanto', 'Brotherhood', '0812323333', 'ndrie@gmail.com', 'nd345', 'MTN01');
+('PP001', 'Andrieanto', 'Brotherhood', '0812323333', 'ndrie@gmail.com', 'nd345', 'MTN01'),
+('PP002', 'Burhan', 'Cafe Racer', '089834343', 'burhan@gmail.com', 'bur123', 'MTN01'),
+('PP003', 'Peserta3', 'Japstyle', '0856454545', 'peserta@gmail.com', 'p321', 'MTN01');
+
+--
+-- Triggers `peserta_pameran`
+--
+DELIMITER $$
+CREATE TRIGGER `trg_peserta_pendaftaran` AFTER INSERT ON `peserta_pameran` FOR EACH ROW BEGIN
+    DECLARE nomor_baru INT;
+
+    SELECT COALESCE(
+        MAX(CAST(SUBSTRING(kode_pendaftaran, 4) AS UNSIGNED)), 0
+    ) + 1
+    INTO nomor_baru
+    FROM pendaftaran;
+
+    INSERT INTO pendaftaran (
+        kode_pendaftaran,
+        tgl_pendaftaran,
+        status_pendaftaran,
+        id_peserta
+    )
+    VALUES (
+        CONCAT('DFT', LPAD(nomor_baru, 5, '0')),
+        CURDATE(),
+        'Sukses',
+        NEW.id_peserta
+    );
+END
+$$
+DELIMITER ;
 
 -- --------------------------------------------------------
 
@@ -196,6 +310,39 @@ CREATE TABLE `tiket` (
   `id_transaksi` varchar(10) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+--
+-- Dumping data for table `tiket`
+--
+
+INSERT INTO `tiket` (`id_tiket`, `jenis_tiket`, `harga_tiket`, `id_transaksi`) VALUES
+(1, 'VIP', 150000, 'TRX0000001'),
+(2, 'REG', 80000, 'TRX0000002'),
+(3, 'REG', 80000, 'TRX0000003');
+
+--
+-- Triggers `tiket`
+--
+DELIMITER $$
+CREATE TRIGGER `trg_harga_tiket_insert` BEFORE INSERT ON `tiket` FOR EACH ROW BEGIN
+    IF NEW.jenis_tiket = 'REG' THEN
+        SET NEW.harga_tiket = 80000;
+    ELSEIF NEW.jenis_tiket = 'VIP' THEN
+        SET NEW.harga_tiket = 150000;
+    END IF;
+END
+$$
+DELIMITER ;
+DELIMITER $$
+CREATE TRIGGER `trg_harga_tiket_update` BEFORE UPDATE ON `tiket` FOR EACH ROW BEGIN
+    IF NEW.jenis_tiket = 'REG' THEN
+        SET NEW.harga_tiket = 80000;
+    ELSEIF NEW.jenis_tiket = 'VIP' THEN
+        SET NEW.harga_tiket = 150000;
+    END IF;
+END
+$$
+DELIMITER ;
+
 -- --------------------------------------------------------
 
 --
@@ -207,9 +354,37 @@ CREATE TABLE `transaksi` (
   `tgl_trx` date NOT NULL,
   `status_bayar` enum('Belum Dibayar','Pending','Selesai') NOT NULL,
   `total_pembayaran` int NOT NULL,
-  `kode_pendaftaran` varchar(8) DEFAULT NULL,
+  `kode_pendaftaran` varchar(8) NOT NULL,
   `kode_metode` varchar(5) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `transaksi`
+--
+
+INSERT INTO `transaksi` (`id_transaksi`, `tgl_trx`, `status_bayar`, `total_pembayaran`, `kode_pendaftaran`, `kode_metode`) VALUES
+('TRX0000001', '2026-12-07', 'Selesai', 150000, 'DFT00001', 'EWL'),
+('TRX0000002', '2026-12-08', 'Belum Dibayar', 0, 'DFT00002', NULL),
+('TRX0000003', '2026-12-08', 'Belum Dibayar', 0, 'DFT00003', NULL);
+
+--
+-- Triggers `transaksi`
+--
+DELIMITER $$
+CREATE TRIGGER `trg_transaksi_tiket` AFTER INSERT ON `transaksi` FOR EACH ROW BEGIN
+    INSERT INTO tiket (
+        jenis_tiket,
+        harga_tiket,
+        id_transaksi
+    )
+    VALUES (
+        'REG',
+        80000,
+        NEW.id_transaksi
+    );
+END
+$$
+DELIMITER ;
 
 --
 -- Indexes for dumped tables
@@ -233,15 +408,15 @@ ALTER TABLE `festival`
 -- Indexes for table `kategori_kendaraan`
 --
 ALTER TABLE `kategori_kendaraan`
-  ADD PRIMARY KEY (`id_kategori`),
-  ADD KEY `fk_kategori_kendaraan` (`kode_kendaraan`);
+  ADD PRIMARY KEY (`id_kategori`);
 
 --
 -- Indexes for table `kendaraan`
 --
 ALTER TABLE `kendaraan`
   ADD PRIMARY KEY (`kode_kendaraan`),
-  ADD KEY `fk_kendaraan_peserta` (`id_peserta`);
+  ADD KEY `fk_kendaraan_peserta` (`id_peserta`),
+  ADD KEY `fk_kendaraan_kategori` (`id_kategori`);
 
 --
 -- Indexes for table `metode_pembayaran`
@@ -260,7 +435,8 @@ ALTER TABLE `panitia`
 -- Indexes for table `panitpeserta`
 --
 ALTER TABLE `panitpeserta`
-  ADD PRIMARY KEY (`id_panitia`,`id_peserta`),
+  ADD PRIMARY KEY (`id_relasi`),
+  ADD UNIQUE KEY `uq_panitia_peserta` (`id_panitia`,`id_peserta`),
   ADD KEY `panitpeserta_ibfk_2` (`id_peserta`);
 
 --
@@ -293,6 +469,22 @@ ALTER TABLE `transaksi`
   ADD KEY `fk_transaksi_metode` (`kode_metode`);
 
 --
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `panitpeserta`
+--
+ALTER TABLE `panitpeserta`
+  MODIFY `id_relasi` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `tiket`
+--
+ALTER TABLE `tiket`
+  MODIFY `id_tiket` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
 -- Constraints for dumped tables
 --
 
@@ -304,15 +496,10 @@ ALTER TABLE `band`
   ADD CONSTRAINT `fk_band_panitia` FOREIGN KEY (`id_panitia`) REFERENCES `panitia` (`id_panitia`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
--- Constraints for table `kategori_kendaraan`
---
-ALTER TABLE `kategori_kendaraan`
-  ADD CONSTRAINT `fk_kategori_kendaraan` FOREIGN KEY (`kode_kendaraan`) REFERENCES `kendaraan` (`kode_kendaraan`) ON DELETE CASCADE ON UPDATE CASCADE;
-
---
 -- Constraints for table `kendaraan`
 --
 ALTER TABLE `kendaraan`
+  ADD CONSTRAINT `fk_kendaraan_kategori` FOREIGN KEY (`id_kategori`) REFERENCES `kategori_kendaraan` (`id_kategori`) ON DELETE RESTRICT ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_kendaraan_peserta` FOREIGN KEY (`id_peserta`) REFERENCES `peserta_pameran` (`id_peserta`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
