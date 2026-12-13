@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once '../koneksi.php';
+require_once __DIR__ . '/../koneksi.php';
 
 if (isset($_POST['konfirmasi_bayar'])) {
     $id_transaksi     = mysqli_real_escape_string($conn, $_POST['id_transaksi']);

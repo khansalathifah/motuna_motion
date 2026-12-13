@@ -75,7 +75,7 @@ $query_peserta = mysqli_query($conn, "SELECT id_peserta, nama_komunitas FROM pes
                             rgba(10, 14, 23, 0.80) 50%, 
                             rgba(10, 14, 23, 0.95) 100%
                         ),
-                        url('klasik.jpg'); /* Sesuaikan path jika foto ada di dalam folder, misal: 'assets/img/klasik.jpg' */
+                        url('Assets/images/klasik.jpg'); 
                     background-size: cover;
                     background-position: center;
                     background-attachment: fixed;

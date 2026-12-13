@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once '../koneksi.php';
+require_once __DIR__ . '/../koneksi.php';
 
 if (isset($_POST['simpan'])) {
     $nama_band  = trim($_POST['nama_band']);
@@ -26,8 +26,8 @@ if (isset($_POST['simpan'])) {
     $id_festival = $data_fest ? $data_fest['id_festival'] : 'MTN01';
 
     // 3. Ambil id_panitia dari session admin yang login (dengan fallback jika session berbeda)
-    $id_panitia = $_SESSION['id_panitia'] ?? null;
-    if (!$id_panitia) {
+// BENAR (mengambil dari dropdown yang dipilih di form)
+        $id_panitia = mysqli_real_escape_string($conn, $_POST['id_panitia']);    if (!$id_panitia) {
         $q_panitia    = mysqli_query($conn, "SELECT id_panitia FROM panitia LIMIT 1");
         $data_panitia = mysqli_fetch_assoc($q_panitia);
         $id_panitia   = $data_panitia['id_panitia'] ?? '';

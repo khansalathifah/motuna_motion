@@ -28,6 +28,9 @@ $data = mysqli_fetch_assoc($query_data);
 
 $status_bayar = $data['status_bayar'] ?? 'Belum Dibayar';
 $status_tampil = ($status_bayar === 'Pending') ? 'Menunggu Verifikasi' : $status_bayar;
+
+// Kunci tiket jika sudah dibayar (Selesai atau sedang Menunggu Verifikasi/Pending)
+$sudah_bayar = in_array($status_bayar, ['Selesai', 'Pending']);
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -142,6 +145,20 @@ $status_tampil = ($status_bayar === 'Pending') ? 'Menunggu Verifikasi' : $status
             font-weight: 600;
             color: var(--royal-blue);
             outline: none;
+        }
+
+        .form-control:disabled {
+            background-color: #e2e8f0;
+            color: #475569;
+            cursor: not-allowed;
+            opacity: 0.85;
+        }
+        .lock-note {
+            display: block;
+            margin-top: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #b91c1c;
         }
         .btn-primary {
             background-color: var(--royal-blue);
@@ -379,13 +396,18 @@ $status_tampil = ($status_bayar === 'Pending') ? 'Menunggu Verifikasi' : $status
 
                 <div class="form-group">
                     <label class="form-label" for="jenis_tiket">VIP/REG</label>
-                    <select id="jenis_tiket" name="jenis_tiket" class="form-control" required>
+                    <select id="jenis_tiket" name="jenis_tiket" class="form-control" <?= $sudah_bayar ? 'disabled' : 'required'; ?>>
                         <option value="" disabled <?= empty($data['jenis_tiket']) ? 'selected' : ''; ?>>Pilih Satu</option>
                         <option value="REG" <?= ($data['jenis_tiket'] ?? '') === 'REG' ? 'selected' : ''; ?>>REG — Rp 80.000</option>
                         <option value="VIP" <?= ($data['jenis_tiket'] ?? '') === 'VIP' ? 'selected' : ''; ?>>VIP — Rp 150.000</option>
                     </select>
-                </div>
 
+                    <?php if ($sudah_bayar): ?>
+                        <!-- Kirim nilai lama agar tidak kosong saat form disubmit -->
+                        <input type="hidden" name="jenis_tiket" value="<?= htmlspecialchars($data['jenis_tiket'] ?? ''); ?>">
+                        <small class="lock-note">* Jenis tiket tidak dapat diubah karena pembayaran sudah diproses/lunas.</small>
+                    <?php endif; ?>
+                </div>
                 <button type="submit" name="simpan_peserta" class="btn-primary btn-wide">
                     <?= ($status_bayar === 'Selesai') ? 'PERBARUI DATA PESERTA' : 'DAFTAR SEKARANG'; ?>
                 </button>

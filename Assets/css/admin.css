@@ -356,9 +356,29 @@ td {
     gap: 18px;
 }
 
-.form-group {
-    display: flex;
-    flex-direction: column;
+/* Styling untuk dropdown (select) Jabatan, Divisi, dan PJ Panitia */
+.form-group select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid #144799;
+  border-radius: 10px;
+  background-color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  color: #1e293b;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group select:focus {
+  border-color: #0d47a1;
+  box-shadow: 0 0 0 3px rgba(20, 71, 153, 0.15);
+}
+
+.form-group select option {
+  color: #1e293b;
+  background-color: #ffffff;
 }
 
 .form-group label {

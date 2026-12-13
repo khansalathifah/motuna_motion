@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once '../koneksi.php';
+require_once __DIR__ . '/../koneksi.php';
 
 // Pemetaan input teks bebas ke foreign key id_kategori (KAT001, KAT002, KAT003)
 function getKategoriId($jenis) {
@@ -39,7 +39,7 @@ if (isset($_POST['simpan_kendaraan'])) {
         $_SESSION['pesan'] = "Gagal menyimpan kendaraan: " . mysqli_error($conn);
     }
 
-    header("Location: ../pages/pengguna/dashboard.php#section-kendaraan");
+    header("Location: ../pages/pengguna/kendaraan.php#section-kendaraan");
     exit;
 }
 
@@ -74,24 +74,24 @@ if (isset($_POST['update_kendaraan'])) {
 }
 
 // 3. HAPUS DATA KENDARAAN
-if (isset($_GET['hapus']) && isset($_SESSION['id_user'])) {
-    $kode_kendaraan = mysqli_real_escape_string($conn, $_GET['hapus']);
-    $id_peserta     = mysqli_real_escape_string($conn, $_SESSION['id_user']);
+    if (isset($_GET['hapus']) && isset($_SESSION['id_peserta'])) {
+        $kode_kendaraan = mysqli_real_escape_string($conn, $_GET['hapus']);
+        $id_peserta     = mysqli_real_escape_string($conn, $_SESSION['id_peserta']);
 
-    $delete = mysqli_query($conn, "
-        DELETE FROM kendaraan 
-        WHERE kode_kendaraan = '$kode_kendaraan' AND id_peserta = '$id_peserta'
-    ");
+        $delete = mysqli_query($conn, "
+            DELETE FROM kendaraan 
+            WHERE kode_kendaraan = '$kode_kendaraan' AND id_peserta = '$id_peserta'
+        ");
 
-    if ($delete) {
-        $_SESSION['pesan'] = "Kendaraan ($kode_kendaraan) berhasil dihapus.";
-    } else {
-        $_SESSION['pesan'] = "Gagal menghapus kendaraan: " . mysqli_error($conn);
+        if ($delete) {
+            $_SESSION['pesan'] = "Kendaraan ($kode_kendaraan) berhasil dihapus.";
+        } else {
+            $_SESSION['pesan'] = "Gagal menghapus kendaraan: " . mysqli_error($conn);
+        }
+
+        header("Location: ../pages/pengguna/kendaraan.php");
+        exit;
     }
 
-    header("Location: ../pages/pengguna/dashboard.php#section-kendaraan");
-    exit;
-}
-
-header("Location: ../pages/pengguna/dashboard.php");
+header("Location: ../pages/pengguna/kendaraan.php");
 exit;

@@ -1,188 +1,207 @@
-
 /* =========================
    ROOT COLOR
 ========================= */
 :root {
-    --color-primary-yellow: #EFC12C;
-    --color-primary-blue: #144799;
-    --color-placeholder-blue: #476FA8;
-    --color-white: #FFFFFF;
+  --color-primary-yellow: #efc12c;
+  --color-primary-blue: #144799;
+  --color-placeholder-blue: #476fa8;
+  --color-white: #ffffff;
 
-    --color-background: #F3F6FC;
-    --color-text: #18345F;
-    --color-shadow: #DCE4F0;
+  --color-background: #f3f6fc;
+  --color-text: #18345f;
+  --color-shadow: #dce4f0;
 }
 
 /* =========================
    GENERAL
 ========================= */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* =========================
+   GENERAL
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
 }
 
 body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: var(--color-background);
-    padding: 20px;
-}
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
 
+  /* Background foto dengan efek redup & gradasi menggelap */
+  background-color: #0d1117;
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(10, 14, 23, 0.55) 0%,
+      rgba(10, 14, 23, 0.8) 50%,
+      rgba(10, 14, 23, 0.95) 100%
+    ),
+    url("../images/klasik.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
 /* =========================
    CONTAINER
 ========================= */
 .auth-container {
-    width: 100%;
-    max-width: 480px;
-    background: var(--color-white);
-    padding: 35px;
-    border-radius: 30px;
-    box-shadow:
-        15px 15px 30px var(--color-shadow),
-        -15px -15px 30px var(--color-white);
+  width: 100%;
+  max-width: 480px;
+  background: var(--color-white);
+  padding: 35px;
+  border-radius: 30px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
 }
-
 /* =========================
    TAB ADMIN & PESERTA
 ========================= */
 .auth-tabs {
-    display: flex;
-    background: var(--color-background);
-    padding: 7px;
-    border-radius: 50px;
-    box-shadow:
-        inset 4px 4px 8px var(--color-shadow),
-        inset -4px -4px 8px var(--color-white);
-    margin-bottom: 35px;
+  display: flex;
+  background: var(--color-background);
+  padding: 7px;
+  border-radius: 50px;
+  box-shadow:
+    inset 4px 4px 8px var(--color-shadow),
+    inset -4px -4px 8px var(--color-white);
+  margin-bottom: 35px;
 }
 
 .auth-tabs a {
-    flex: 1;
-    text-align: center;
-    text-decoration: none;
-    padding: 13px;
-    color: var(--color-placeholder-blue);
-    font-weight: 600;
-    border-radius: 50px;
-    transition: 0.3s;
+  flex: 1;
+  text-align: center;
+  text-decoration: none;
+  padding: 13px;
+  color: var(--color-placeholder-blue);
+  font-weight: 600;
+  border-radius: 50px;
+  transition: 0.3s;
 }
 
 .auth-tabs a.active {
-    color: var(--color-white);
-    background: var(--color-primary-blue);
-    box-shadow: 0 5px 15px rgba(20, 71, 153, 0.25);
+  color: var(--color-white);
+  background: var(--color-primary-blue);
+  box-shadow: 0 5px 15px rgba(20, 71, 153, 0.25);
 }
 
 .auth-tabs a:hover:not(.active) {
-    color: var(--color-primary-blue);
+  color: var(--color-primary-blue);
 }
 
 /* =========================
    HEADER
 ========================= */
 .auth-header {
-    text-align: center;
-    margin-bottom: 30px;
+  text-align: center;
+  margin-bottom: 30px;
 }
 
 .auth-header h1 {
-    font-size: 29px;
-    color: var(--color-primary-blue);
-    margin-bottom: 10px;
+  font-size: 29px;
+  color: var(--color-primary-blue);
+  margin-bottom: 10px;
 }
 
 .auth-header p {
-    font-size: 15px;
-    color: var(--color-placeholder-blue);
+  font-size: 15px;
+  color: var(--color-placeholder-blue);
 }
 
 /* =========================
    FORM
 ========================= */
 .auth-form {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
 .auth-form input {
-    width: 100%;
-    padding: 17px 20px;
-    border: 1px solid transparent;
-    outline: none;
-    border-radius: 17px;
-    background: var(--color-background);
-    font-size: 15px;
-    color: var(--color-primary-blue);
-    box-shadow:
-        inset 5px 5px 10px var(--color-shadow),
-        inset -5px -5px 10px var(--color-white);
-    transition: 0.3s;
+  width: 100%;
+  padding: 17px 20px;
+  border: 1px solid transparent;
+  outline: none;
+  border-radius: 17px;
+  background: var(--color-background);
+  font-size: 15px;
+  color: var(--color-primary-blue);
+  box-shadow:
+    inset 5px 5px 10px var(--color-shadow),
+    inset -5px -5px 10px var(--color-white);
+  transition: 0.3s;
 }
 
 .auth-form input::placeholder {
-    color: var(--color-placeholder-blue);
+  color: var(--color-placeholder-blue);
 }
 
 .auth-form input:focus {
-    border-color: var(--color-primary-blue);
-    box-shadow:
-        inset 3px 3px 7px var(--color-shadow),
-        inset -3px -3px 7px var(--color-white),
-        0 0 0 2px rgba(20, 71, 153, 0.12);
+  border-color: var(--color-primary-blue);
+  box-shadow:
+    inset 3px 3px 7px var(--color-shadow),
+    inset -3px -3px 7px var(--color-white),
+    0 0 0 2px rgba(20, 71, 153, 0.12);
 }
 
 /* =========================
    BUTTON
 ========================= */
 .auth-button {
-    width: 100%;
-    padding: 17px;
-    border: none;
-    border-radius: 17px;
-    background: var(--color-primary-blue);
-    color: var(--color-white);
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-    margin-top: 8px;
-    box-shadow: 0 8px 18px rgba(20, 71, 153, 0.25);
-    transition: 0.3s;
+  width: 100%;
+  padding: 17px;
+  border: none;
+  border-radius: 17px;
+  background: var(--color-primary-blue);
+  color: var(--color-white);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+  box-shadow: 0 8px 18px rgba(20, 71, 153, 0.25);
+  transition: 0.3s;
 }
 
 .auth-button:hover {
-    background: #103A7D;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 22px rgba(20, 71, 153, 0.35);
+  background: #103a7d;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(20, 71, 153, 0.35);
 }
 
 .auth-button:active {
-    transform: translateY(0);
+  transform: translateY(0);
 }
 
 /* =========================
    FOOTER
 ========================= */
 .auth-footer {
-    text-align: center;
-    margin-top: 28px;
-    color: var(--color-placeholder-blue);
-    font-size: 14px;
+  text-align: center;
+  margin-top: 28px;
+  color: var(--color-placeholder-blue);
+  font-size: 14px;
 }
 
 /* =========================
    RESPONSIVE
 ========================= */
 @media (max-width: 480px) {
-    .auth-container {
-        padding: 25px 20px;
-    }
+  .auth-container {
+    padding: 25px 20px;
+  }
 
-    .auth-header h1 {
-        font-size: 25px;
-    }
+  .auth-header h1 {
+    font-size: 25px;
+  }
 }

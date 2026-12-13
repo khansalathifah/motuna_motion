@@ -210,12 +210,21 @@ $query_panitia = mysqli_query($conn, "
                         </td>
 
                         <td>
-                            <a href="edit_band.php?id=<?= urlencode($row['id_band']); ?>"
-                               class="btn-edit">
-                                <i class="fas fa-edit"></i> Edit
-                            </a>
-                        </td>
-                    </tr>
+                            <div style="display: flex; gap: 8px; align-items: center;">
+                                <a href="edit_band.php?id=<?= urlencode($row['id_band']); ?>"
+                                   class="btn-edit">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+
+                                <a href="../../proses/hapus_band.php?id=<?= urlencode($row['id_band']); ?>"
+                                   onclick="return confirm('Yakin ingin menghapus band <?= htmlspecialchars($row['nama_band'], ENT_QUOTES); ?>?');"
+                                   class="btn-hapus"
+                                   style="background-color: #dc2626; color: #fff; padding: 6px 12px; border-radius: 6px; text-decoration: none; font-size: 13px; display: inline-flex; align-items: center; gap: 5px;">
+                                    <i class="fas fa-trash"></i> Hapus
+                                </a>
+                            </div>
+                        </td>                    
+                      </tr>
 
                 <?php endwhile; ?>
 
