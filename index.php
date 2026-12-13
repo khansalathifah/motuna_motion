@@ -61,12 +61,26 @@ $query_peserta = mysqli_query($conn, "SELECT id_peserta, nama_komunitas FROM pes
         }
 
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--page-bg);
-            color: var(--royal-blue);
-            line-height: 1.5;
-        }
-
+                    font-family: 'Plus Jakarta Sans', sans-serif;
+                    color: var(--royal-blue);
+                    line-height: 1.5;
+                    min-height: 100vh;
+                    
+                    /* Background foto dengan efek redup & gradasi menggelap ke bawah */
+                    background-color: #0d1117; /* Fallback jika gambar gagal dimuat */
+                    background-image: 
+                        linear-gradient(
+                            to bottom, 
+                            rgba(10, 14, 23, 0.55) 0%, 
+                            rgba(10, 14, 23, 0.80) 50%, 
+                            rgba(10, 14, 23, 0.95) 100%
+                        ),
+                        url('klasik.jpg'); /* Sesuaikan path jika foto ada di dalam folder, misal: 'assets/img/klasik.jpg' */
+                    background-size: cover;
+                    background-position: center;
+                    background-attachment: fixed;
+                    background-repeat: no-repeat;
+                }
         /* Navbar Styling (jika tidak menggunakan Bootstrap/Tailwind) */
         .navbar {
             background-color: var(--gold-bg);
@@ -194,15 +208,16 @@ $query_peserta = mysqli_query($conn, "SELECT id_peserta, nama_komunitas FROM pes
             background-color: var(--royal-blue-hover);
         }
 
-        /* Section Title */
-        .section-heading {
-            font-size: 1.55rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            margin-bottom: 14px;
-            letter-spacing: -0.2px;
-        }
-
+    /* Section Title */
+            .section-heading {
+                font-size: 1.55rem;
+                font-weight: 800;
+                text-transform: uppercase;
+                margin-bottom: 14px;
+                letter-spacing: -0.2px;
+                color: var(--gold-bg); /* Atau ganti #FFFFFF jika ingin putih */
+                text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+            }
         /* Band Schedule Table */
         .schedule-box {
             margin-bottom: 28px;
