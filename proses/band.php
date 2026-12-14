@@ -21,14 +21,18 @@ if (isset($_POST['simpan'])) {
     $id_band = "BND" . str_pad($urutan, 2, "0", STR_PAD_LEFT);
 
     // 2. Ambil id_festival otomatis dari tabel festival (MTN01)
-    $q_fest      = mysqli_query($conn, "SELECT id_festival FROM festival LIMIT 1");
+    $q_fest      = mysqli_query($conn, 
+    "SELECT id_festival 
+     FROM festival 
+     LIMIT 1");
     $data_fest   = mysqli_fetch_assoc($q_fest);
     $id_festival = $data_fest ? $data_fest['id_festival'] : 'MTN01';
 
     // 3. Ambil id_panitia dari session admin yang login (dengan fallback jika session berbeda)
-// BENAR (mengambil dari dropdown yang dipilih di form)
         $id_panitia = mysqli_real_escape_string($conn, $_POST['id_panitia']);    if (!$id_panitia) {
-        $q_panitia    = mysqli_query($conn, "SELECT id_panitia FROM panitia LIMIT 1");
+        $q_panitia    = mysqli_query($conn, "
+        SELECT id_panitia 
+        FROM panitia LIMIT 1");
         $data_panitia = mysqli_fetch_assoc($q_panitia);
         $id_panitia   = $data_panitia['id_panitia'] ?? '';
     }

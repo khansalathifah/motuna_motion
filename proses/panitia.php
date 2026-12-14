@@ -1,7 +1,7 @@
 
 <?php
 session_start();
-require_once '../koneksi.php';
+require_once __DIR__ . '/../koneksi.php';
 
 if (isset($_POST['simpan'])) {
 
@@ -68,7 +68,8 @@ if (isset($_POST['simpan'])) {
     // 2. Ambil ID Festival otomatis
     $q_fest = mysqli_query(
         $conn,
-        "SELECT id_festival FROM festival LIMIT 1"
+        "SELECT id_festival 
+        FROM festival LIMIT 1"
     );
 
     $data_fest = mysqli_fetch_assoc($q_fest);
@@ -77,8 +78,7 @@ if (isset($_POST['simpan'])) {
     // 3. Simpan data panitia
     $stmt = mysqli_prepare(
         $conn,
-        "INSERT INTO panitia
-        (id_panitia, nama_panitia, email, jabatan, divisi, password, id_festival)
+        "INSERT INTO panitia(id_panitia, nama_panitia, email, jabatan, divisi, password, id_festival)
         VALUES (?, ?, ?, ?, ?, ?, ?)"
     );
 

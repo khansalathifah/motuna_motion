@@ -80,7 +80,8 @@ if (isset($_POST['update_kendaraan'])) {
 
         $delete = mysqli_query($conn, "
             DELETE FROM kendaraan 
-            WHERE kode_kendaraan = '$kode_kendaraan' AND id_peserta = '$id_peserta'
+            WHERE kode_kendaraan = '$kode_kendaraan' 
+            AND id_peserta = '$id_peserta'
         ");
 
         if ($delete) {
